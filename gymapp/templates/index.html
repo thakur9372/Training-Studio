@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Training Studio{% endblock title %}
+
+{% block content %}
+<!-- ***** Main Banner Area Start ***** -->
+<div class="main-banner" id="top">
+    <video autoplay muted loop id="bg-video">
+        <source src="{% static 'assets/images/gym-video.mp4' %}" type="video/mp4" />
+    </video>
+
+    <div class="video-overlay header-text">
+        <div class="caption">
+            <h6>Push Your Limits</h6>
+            <h2>Achieve your <em>fitness goals</em> with us</h2>
+            <div class="main-button scroll-to-section">
+               <a href="{% url 'signup' %}">
+               <button class="btn btn-danger">JOIN OUR FITNESS STUDIO</button>
+               </a>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ***** Main Banner Area End ***** -->
+
+<!-- ***** Features Section Start ***** -->
+<div class="container">
+    <div class="row">
+        <div class="col-l"></div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-6 offset-lg-3">
+            <div class="section-heading">
+                <h2>Choose Your <em>Fitness Program</em></h2>
+                <img src="{% static 'assets/images/line-dec.png' %}" alt="waves">
+                <p>We offer tailored fitness plans, personal training, yoga, muscle gain, and more to help you transform your body and mind.</p>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <ul class="features-items">
+                <li class="feature-item">
+                    <div class="left-icon">
+                        <img src="{% static 'assets/images/features-first-icon.png' %}" alt="Fitness">
+                    </div>
+                    <div class="right-content">
+                        <h4>Personal Training</h4>
+                        <p>One-on-one sessions tailored to your specific fitness goals with our certified coaches.</p>
+                        <a href="{% url 'service_detail' 1 %}" class="text-button">Discover More</a> 
+                    </div>
+                </li>
+                <li class="feature-item">
+                    <div class="left-icon">
+                        <img src="{% static 'assets/images/features-first-icon.png' %}" alt="Gym">
+                    </div>
+                    <div class="right-content">
+                        <h4>Cardio Training</h4>
+                        <p>Programs designed to build muscle, burn fat, and improve endurance.</p>
+                        <a href="{% url 'service_detail' 7 %}" class="text-button">Discover More</a> 
+                    </div>
+                </li>
+                <li class="feature-item">
+                    <div class="left-icon">
+                        <img src="{% static 'assets/images/features-first-icon.png' %}" alt="Muscle">
+                    </div>
+                    <div class="right-content">
+                        <h4>Group Classes</h4>
+                        <p>Join a dynamic group environment and stay motivated while having fun.</p>
+                        <a href="{% url 'service_detail' 10 %}" class="text-button">Discover More</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="col-lg-6">
+            <ul class="features-items">
+                <li class="feature-item">
+                    <div class="left-icon">
+                        <img src="{% static 'assets/images/features-first-icon.png' %}" alt="Advanced">
+                    </div>
+                    <div class="right-content">
+                        <h4>Advanced Training</h4>
+                        <p>Intensive programs for professional athletes and high-performance individuals.</p>
+                        <a href="{% url 'service_detail' 4 %}" class="text-button">Discover More</a> 
+                    </div>
+                </li>
+                <li class="feature-item">
+                    <div class="left-icon">
+                        <img src="{% static 'assets/images/features-first-icon.png' %}" alt="Yoga">
+                    </div>
+                    <div class="right-content">
+                        <h4>Yoga & Flexibility</h4>
+                        <p>Enhance your mobility and mental wellness with guided yoga classes.</p>
+                        <a href="{% url 'service_detail' 6 %}" class="text-button">Discover More</a> 
+                    </div>
+                </li>
+                <li class="feature-item">
+                    <div class="left-icon">
+                        <img src="{% static 'assets/images/features-first-icon.png' %}" alt="Bodybuilding">
+                    </div>
+                    <div class="right-content">
+                        <h4>Muscle Building Programs</h4>
+                        <p>Structured programs to help you gain mass and sculpt your physique.</p>
+                        <a href="{% url 'service_detail' 9 %}" class="text-button">Discover More</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- ***** Features Section End ***** -->
+
+<!-- ***** Call to Action Start ***** -->
+<section class="section" id="call-to-action">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 offset-lg-1">
+                <div class="cta-content">
+                    <h2>Don’t <em>wait</em>, start <em>today</em>!</h2>
+                    <p>Whether you're looking to lose weight, gain strength, or just live healthier — we're here to guide you every step of the way.</p>
+                    <div class="main-button scroll-to-section">
+                        <a href="{% url 'contact' %}">Become a Member</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ***** Call to Action End ***** -->
+
+<!-- Keep the rest of the content as-is or ask for more edits -->
+
+{% endblock content %}

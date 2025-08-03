@@ -1,0 +1,152 @@
+{% load static %} {% block content %}
+
+
+
+<!-- ***** Header Area Start ***** -->
+<header class="header-area header-sticky">
+  <style>
+  .custom-alert {
+    background: linear-gradient(135deg, #3e413e, #911919);
+    color: #000;
+    font-weight: 500;
+    border: 1px solid green;
+    padding: 12px 16px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    position: relative;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  .custom-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .custom-close:hover {
+    color: red;
+  }
+</style>
+  <div class="container">
+    <div class="row">
+      <div class="col-12" >
+        <nav class="main-nav"  >
+          <!-- ***** Logo Start ***** -->
+<a href="{% url 'home' %}" title="Training Studio" class="logo"
+   style="background: linear-gradient(to right, #751414ff, #f30f1aff);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          font-weight: bold; font-size: 3rem;">
+  Training<em> Studio</em>
+</a>
+
+          <!-- ***** Logo End ***** -->
+          <!-- ***** Menu Start ***** -->
+          <ul class="nav">
+            <li class="scroll-to-section">
+              <a href="{% url 'about' %}">About</a>
+            </li>
+            <li><a href="{% url 'service_list' %}">Services</a></li>
+            <li class="scroll-to-section">
+              <a href="{% url 'schedule' %}">Schedules</a>
+            </li>
+            <li class="scroll-to-section">
+              <a href="{% url 'contact' %}">Contact</a>
+            </li>
+
+            <li class="scroll-to-section">
+              <a href="{% url 'memberships' %}">Membership</a>
+            </li>
+
+            {% if request.user.is_authenticated %}
+            <li class="scroll-to-section"><a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="32" fill="#ffffff"/>
+  <path fill="#000000" d="M32,32c4.418,0,8-3.582,8-8s-3.582-8-8-8s-8,3.582-8,8S27.582,32,32,32z M32,36c-5.523,0-16,2.764-16,8.25V48
+    h32v-3.75C48,38.764,37.523,36,32,36z"/>
+</svg>
+{{ request.user.username }}</a></li>
+            <li class="scroll-to-section">
+              <a href="{% url 'logout' %}">Logout</a>
+            </li>
+            <li class="scroll-to-section">
+              <a href="{% url 'my_services' %}">My Services</a>
+            </li>
+            {% else %}
+            <li class="scroll-to-section">
+              <a href="{% url 'signup' %}">Sign Up</a>
+            </li>
+            <li class="scroll-to-section">
+              <a href="{% url 'login' %}">Sign In</a>
+            </li>
+            {% endif %}
+                          <li>
+                <svg id="search-icon" style="padding-top: 10px; cursor: pointer;" xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                  class="bi bi-search" viewBox="0 0 16 16">
+                  <path
+                    d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                </svg>
+              </li>
+
+            
+          </ul>
+          <a class="menu-trigger">
+            <span>Menu</span>
+          </a>
+          <!-- ***** Menu End ***** -->
+        </nav>
+        <div>
+
+          <li id="search-box-container" style="display: none;" >
+            <form id="search-form" action="{% url 'search' %}" method="GET" style="display: flex; align-items: center;">
+              <input type="text" name="q" id="search-input" class="form-control" placeholder="Search..." style="max-width: 200px; margin-left: 10px;" required>
+            </form>
+          </li>
+        </div>
+        {% if messages %}
+  {% for message in messages %}
+    <div 
+      class="custom-alert" 
+      role="alert"
+    >
+      <span><i class="bi bi-check-circle-fill"></i> {{ message }}</span>
+      <button class="custom-close" onclick="this.parentElement.style.display='none';">&times;</button>
+    </div>
+  {% endfor %}
+{% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const searchIcon = document.getElementById("search-icon");
+    const searchBox = document.getElementById("search-box-container");
+    const searchInput = document.getElementById("search-input");
+    const searchForm = document.getElementById("search-form");
+
+    searchIcon.addEventListener("click", function () {
+      searchBox.style.display = searchBox.style.display === "none" ? "inline-block" : "none";
+      if (searchBox.style.display === "inline-block") {
+        searchInput.focus();
+      }
+    });
+
+    // Optional: Submit search on Enter
+    searchInput.addEventListener("keypress", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        searchForm.submit();
+      }
+    });
+  });
+</script>
+
+<!-- In base.html -->
+<!-- ***** Header Area End ***** -->
+{% endblock %}

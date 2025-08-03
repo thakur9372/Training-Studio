@@ -1,0 +1,45 @@
+<!-- filepath: c:\Users\HP\GymManagement\GymManagement\templates\service_detail.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+
+  <!-- Service Name Title -->
+  <h1 style="text-align: center; font-size: 40px; font-weight: bold; margin-bottom: 30px;">
+    {{ service.name }}
+  </h1>
+
+  <!-- Service Content Block -->
+  <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; justify-content: center;">
+
+    <!-- Service Image -->
+    {% if service.icon %}
+    <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+      <img src="{{ service.icon.url }}" alt="{{ service.name }}" style="width: 300px; height: auto; border-radius: 10px;" />
+    </div>
+    {% endif %}
+
+    <!-- Service Description and Price -->
+    <div style="flex: 2; padding-left: 20px; max-width: 500px;">
+
+      <!-- Description Text -->
+      <p style="line-height: 1.6; font-size: 18px; color: #444;">
+        {{ service.description|linebreaksbr }}
+      </p>
+
+ 
+
+<!-- Price and Buy Button Side-by-Side -->
+<div style="margin-top: 20px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+  <button disabled style="background-color:#9b2b34ff; color:white; padding:10px 20px; border:none; border-radius:8px; font-weight:bold; font-size:16px;">
+    Price: ₹{{ service.price }}
+  </button>
+
+  <a href="{% url 'service_payment' service.id %}" 
+     class="btn"
+     style="background-color: #9b2b34ff; color:white; padding:10px 20px; border:none; border-radius:8px; font-weight:bold; font-size:16px; display: inline-block;">
+    💳 Buy Now
+  </a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% for service in services %}
+<div class="card">
+    <img src="{{ service.image.url }}" alt="{{ service.title }}" />
+    <h3>{{ service.title }}</h3>
+    <p>{{ service.description|truncatechars:100 }}</p>
+    
+    <!-- ✅ Make the button clickable -->
+    <a href="{% url 'service_detail' slug=service.slug %}">
+        <button class="btn btn-primary">View Services</button>
+    </a>
+</div>
+{% endfor %}
+{% empty %}
+<p>No services available at the moment.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,228 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container my-5" style="margin-top: 0rem !important;"></div>
+<section class="py-5 text-white" style="background: linear-gradient(135deg, #0e0000, #db0a15);">
+  <div class="container text-center">
+    <h1 class="text-center fw-bold display-5 mb-3 text-gradient">Welcome to <span class="text-warning">Training Studio</span></h1>
+    <p class="lead mt-3">
+      Your go-to destination for fitness and well-being. Whether you're a beginner or a pro, we help you unlock your full potential.
+    </p>
+    <a href="{% url 'services' %}" class="btn btn-warning btn-lg mt-3">Explore Our Services</a>
+  </div>
+</section>
+
+<!-- ABOUT US SECTION -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="card shadow p-5 text-center border-0">
+      <h2 class="mb-3">
+        <span style="color: black;">Who </span>
+        <span style="color: darkred;">We Are</span>
+      </h2>
+      <p class="lead mb-3 text-muted">
+        We offer expert personal training, holistic nutrition guidance, wellness plans, and a welcoming environment tailored for all fitness levels.
+      </p>
+      <hr class="w-25 mx-auto mb-4">
+      <p>
+        Our team is committed to guiding you with personalized training programs, diet consultations, and constant motivation to help you achieve lasting results.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION, VISION, WHY US -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow">
+          <div class="card-body">
+            <h5 class="card-title">
+              <i class="bi bi-bullseye fs-3 text-success"></i><br>
+              <span style="color: black;">Our </span><span style="color: darkred;">Mission</span>
+            </h5>
+            <p class="card-text">Empower individuals to lead healthier lives through fitness, education, and a strong support system.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow">
+          <div class="card-body">
+            <h5 class="card-title">
+              <i class="bi bi-eye fs-3 text-info"></i><br>
+              <span style="color: black;">Our </span><span style="color: darkred;">Vision</span>
+            </h5>
+            <p class="card-text">To be the most trusted wellness hub where everyone feels motivated and supported in their journey.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow">
+          <div class="card-body">
+            <h5 class="card-title">
+              <i class="bi bi-star-fill text-warning fs-3"></i><br>
+              <span style="color: black;">Why </span><span style="color: darkred;">Choose Us?</span>
+            </h5>
+            <ul class="list-unstyled mt-2">
+              <li>✅ Certified Trainers</li>
+              <li>✅ Flexible Programs</li>
+              <li>✅ Positive Community</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- MEET OUR TRAINERS -->
+<section class="py-5 bg-white">
+  <div class="container text-center">
+    <h2 class="mb-4">
+      <span style="color: black;">Meet Our </span>
+      <span style="color: darkred;">Trainers</span>
+    </h2>
+    
+    <div class="row g-4 justify-content-center">
+      <!-- Trainer 1 -->
+      <div class="col-md-3">
+        <a href="{% url 'trainer_detail' slug='amit-sharma' %}" style="text-decoration: none; color: inherit;">
+          <div class="card border-0 shadow">
+            <img src="{% static 'assets/images/trainer1.jpg' %}" class="card-img-top rounded-circle mx-auto mt-4" style="width: 150px; height: 150px;" alt="Trainer 1">
+            <div class="card-body text-center">
+              <h5 class="card-title">Amit Sharma</h5>
+              <p class="card-text">Strength & Conditioning Expert</p>
+              <a href="{% url 'trainer_detail' slug='amit-sharma' %}" class="btn btn-primary">View Profile</a>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Trainer 2 -->
+      <div class="col-md-3">
+        <a href="{% url 'trainer_detail' slug='puja-desai' %}" style="text-decoration: none; color: inherit;">
+          <div class="card border-0 shadow">
+            <img src="{% static 'assets/images/trainer2.jpg' %}" class="card-img-top rounded-circle mx-auto mt-4" style="width: 150px; height: 150px;" alt="Trainer 2">
+            <div class="card-body text-center">
+              <h5 class="card-title">Puja Desai</h5>
+              <p class="card-text">Yoga & Flexibility Coach</p>
+              <a href="{% url 'trainer_detail' slug='puja-desai' %}" class="btn btn-primary">View Profile</a>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Trainer 3 -->
+      <div class="col-md-3">
+        <a href="{% url 'trainer_detail' slug='rahul-verma' %}" style="text-decoration: none; color: inherit;">
+          <div class="card border-0 shadow">
+            <img src="{% static 'assets/images/trainer3.jpg' %}" class="card-img-top rounded-circle mx-auto mt-4" style="width: 150px; height: 150px;" alt="Trainer 3">
+            <div class="card-body text-center">
+              <h5 class="card-title">Rahul Verma</h5>
+              <p class="card-text">Weight Loss Specialist</p>
+              <a href="{% url 'trainer_detail' slug='rahul-verma' %}" class="btn btn-primary">View Profile</a>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE VALUES -->
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="mb-5">
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE VALUES -->
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="mb-4">
+      <span style="color: black;">Our </span>
+      <span style="color: darkred;">Core Values</span>
+    </h2>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4">
+        <div class="card border-0 h-100 shadow-sm p-3">
+          <h5 class="text-primary">
+            <i class="bi bi-heart-pulse"></i> Passion 
+          </h5>
+          <p>We bring energy and enthusiasm to every session and every client’s journey.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 h-100 shadow-sm p-3">
+          <h5 class="text-primary">
+            <i class="bi bi-people-fill"></i> Community
+          </h5>
+          <p>We believe fitness thrives in a supportive and encouraging community.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card border-0 h-100 shadow-sm p-3">
+          <h5 class="text-primary">
+            <i class="bi bi-award"></i> Excellence
+          </h5>
+          <p>We’re committed to maintaining high standards in training and service.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENT TESTIMONIALS -->
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="mb-5 text-center">
+      <span style="color: black;">What Our </span>
+      <span style="color: darkred;">Clients Say</span>
+    </h2> <!-- Centered heading -->
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-md-4">
+        <div class="card shadow h-100">
+          <div class="card-body">
+            <p class="card-text">"Training Studio helped me lose 10kg in 3 months! The trainers are amazing and very motivating."</p>
+            <h6 class="text-primary">– Neha Mehta</h6>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow h-100">
+          <div class="card-body">
+            <p class="card-text">"Excellent facilities and great workout plans. I enjoy every session and feel stronger each week."</p>
+            <h6 class="text-primary">– Rajiv Singh</h6>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow h-100">
+          <div class="card-body">
+            <p class="card-text">"Their yoga program changed my life. Highly recommend the personalized approach!"</p>
+            <h6 class="text-primary">– Shruti Patel</h6>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+
+
+
+{% endblock %}

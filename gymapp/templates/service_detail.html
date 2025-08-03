@@ -1,0 +1,221 @@
+{% comment %} {% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{% if service.image %}{{ service.image.url }}{% else %}{% static 'assets/images/cta-bg.jpg' %}{% endif %}') center/cover;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="text-white display-4 fw-bold">{{ service.name }}</h1>
+                <p class="text-white lead">{{ service.description|truncatewords:20 }}</p>
+                {% if service.price %}
+                <div class="mt-3">
+                    <span class="badge bg-primary fs-5 px-4 py-2">₹{{ service.price }}</span>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Service Details -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Service Information -->
+            <div class="col-lg-8">
+                <div class="card shadow-sm border-0">
+                    {% if service.image %}
+                    <img src="{{ service.image.url }}" class="card-img-top" alt="{{ service.name }}" style="height: 400px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body p-4">
+                        <h2 class="fw-bold mb-3">{{ service.name }}</h2>
+                        <p class="text-muted mb-4">{{ service.description }}</p>
+                        
+                        <div class="row mb-4">
+                            {% if service.price %}
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-tag text-primary me-3" style="font-size: 1.5rem;"></i>
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">Price</h6>
+                                        <p class="text-primary mb-0 fs-5">₹{{ service.price }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if service.duration %}
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-clock text-primary me-3" style="font-size: 1.5rem;"></i>
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">Duration</h6>
+                                        <p class="text-muted mb-0">{{ service.duration }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-layer-group text-primary me-3" style="font-size: 1.5rem;"></i>
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">Category</h6>
+                                        <p class="text-muted mb-0">{{ service.get_category_display }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            {% if service.is_featured %}
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-star text-warning me-3" style="font-size: 1.5rem;"></i>
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">Featured Service</h6>
+                                        <p class="text-success mb-0">Popular Choice</p>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Reviews Section -->
+                {% if reviews %}
+                <div class="card shadow-sm border-0 mt-4">
+                    <div class="card-body p-4">
+                        <h3 class="fw-bold mb-4">Customer Reviews</h3>
+                        {% for review in reviews %}
+                        <div class="border-bottom pb-3 mb-3">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h6 class="fw-bold mb-0">{{ review.name }}</h6>
+                                <div class="text-warning">
+                                    {% for i in review.rating|times %}
+                                    <i class="fas fa-star"></i>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <p class="text-muted mb-2">{{ review.comment }}</p>
+                            <small class="text-muted">{{ review.created_at|date:"F j, Y" }}</small>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Inquiry Form -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-3">Inquire About This Service</h4>
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Name *</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone</label>
+                                <input type="tel" class="form-control" id="phone" name="phone">
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message *</label>
+                                <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Send Inquiry</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Review Form -->
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-3">Write a Review</h4>
+                        <form method="POST" action="{% url 'submit_review' service.id %}">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="review_name" class="form-label">Name *</label>
+                                <input type="text" class="form-control" id="review_name" name="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="rating" class="form-label">Rating *</label>
+                                <select class="form-select" id="rating" name="rating" required>
+                                    <option value="">Select Rating</option>
+                                    <option value="5">5 Stars - Excellent</option>
+                                    <option value="4">4 Stars - Very Good</option>
+                                    <option value="3">3 Stars - Good</option>
+                                    <option value="2">2 Stars - Fair</option>
+                                    <option value="1">1 Star - Poor</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="comment" class="form-label">Comment *</label>
+                                <textarea class="form-control" id="comment" name="comment" rows="3" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-outline-primary w-100">Submit Review</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related Services -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="fw-bold">Related Services</h2>
+                <p class="text-muted">Explore other services in the same category</p>
+            </div>
+        </div>
+        <div class="row">
+            {% for related_service in service.category|get_related_services:service.id %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    {% if related_service.image %}
+                    <img src="{{ related_service.image.url }}" class="card-img-top" alt="{{ related_service.name }}" style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">{{ related_service.name }}</h5>
+                        <p class="card-text text-muted">{{ related_service.description|truncatewords:15 }}</p>
+                        {% if related_service.price %}
+                        <p class="text-primary fw-bold">₹{{ related_service.price }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <a href="{% url 'service_detail' related_service.id %}" class="btn btn-outline-primary w-100">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<style>
+.hero-section {
+    padding: 100px 0;
+    background-attachment: fixed;
+}
+
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+}
+</style>
+
+{% endblock %}  {% endcomment %}
